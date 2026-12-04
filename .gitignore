@@ -1,7 +1,135 @@
+# =============================================================================
+#  PDsteF – file da NON versionare
+#
+#  Nota: app/vendor/ (pdf.js, pdf-lib, Inter) È versionata di proposito.
+#  L'app non ha un passaggio di build: GitHub Pages e Tauri pubblicano app/
+#  così com'è, quindi le librerie devono stare nel repository.
+#  Per aggiornarle: python scripts/fetch_vendor.py
+# =============================================================================
+
+# --- Sistemi operativi --------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+.directory
+.Trash-*
+.nfs*
+*~
+
+# --- Editor e IDE --------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+.idea/
+*.iml
+*.sublime-workspace
+*.sublime-project
+.vs/
+*.suo
+*.user
+*.swp
+*.swo
+.history/
+.fleet/
+.zed/
+
+# --- Assistenti AI: impostazioni personali -------------------------------------
+.claude/settings.local.json
+.claude/worktrees/
+
+# --- Node / npm (solo per la CLI di Tauri) -------------------------------------
 node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+!.yarn/releases
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+
+# --- Rust / Tauri (app desktop) -------------------------------------------------
+# Cargo.lock NON è ignorato: per un'applicazione va versionato (build riproducibili).
 src-tauri/target/
 src-tauri/gen/schemas/
-site/
+src-tauri/gen/android/
+src-tauri/gen/apple/
+src-tauri/WixTools/
+**/*.rs.bk
+*.pdb
+
+# --- Python (script di servizio) ------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Output di build e distribuzione -------------------------------------------
+# sito generato dal workflow di GitHub Pages
+/site/
+/dist/
+/release/
+*.msi
+*.exe
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+*.app.tar.gz
+*.zip
+
+# --- Segreti e chiavi (firma degli installer, updater, certificati) -------------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.cer
+*.keystore
+*.jks
+*.mobileprovision
+*.provisionprofile
+tauri-signing*
+secrets/
+
+# --- Log e file temporanei ------------------------------------------------------
 *.log
-.DS_Store
-Thumbs.db
+logs/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+.cache/
+tmp/
+temp/
+
+# --- Documenti di prova personali -----------------------------------------------
+# PDF e immagini usati per provare l'app a mano: non vanno nel repository.
+# Gli unici PDF versionati sono quelli in app/test-fixtures/ (generati da tests/).
+/*.pdf
+/scratch/
+/samples/
+/test-output/
+tests/output/
