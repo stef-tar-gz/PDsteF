@@ -3,7 +3,7 @@
 import { t, el } from "./ui.js";
 import { viewportRect } from "./lib.js";
 
-export function pickRects(app, { title = "Drag on the page to choose the area", multi = false, initial = [], defaultSize = null, color = "#2563eb", fill = "rgba(37,99,235,.15)" } = {}) {
+export function pickRects(app, { title = "Drag on the page to choose the area", multi = false, initial = [], defaultSize = null, color = "#2563eb", fill = "rgba(37,99,235,.15)", labeled = false } = {}) {
   app.requireDoc();
   return new Promise(async (resolve) => {
     await app.commitEditors();
@@ -26,19 +26,28 @@ export function pickRects(app, { title = "Drag on the page to choose the area", 
     const pageViewOf = (idx) => app.viewer.getPageView(idx);
     const wrapperOf = (pageDiv) => pageDiv.querySelector(".canvasWrapper") || pageDiv;
 
-    function boxFor(pageDiv, pxRect) {
+    function boxFor(pageDiv, pxRect, mark = null) {
       const wrap = wrapperOf(pageDiv);
       const [x1, y1, x2, y2] = pxRect;
-      return el("div", {
-        class: "placer-mark",
-        style: `left:${wrap.offsetLeft + Math.min(x1, x2)}px;top:${wrap.offsetTop + Math.min(y1, y2)}px;width:${Math.abs(x2 - x1)}px;height:${Math.abs(y2 - y1)}px;border-color:${color};background:${fill}`,
+      const box = el("div", {
+        class: "placer-mark" + (labeled && mark ? " labeled" : ""),
+        style: `left:${wrap.offsetLeft + Math.min(x1, x2)}px;top:${wrap.offsetTop + Math.min(y1, y2)}px;width:${Math.abs(x2 - x1)}px;height:${Math.abs(y2 - y1)}px;border-color:${color};background:${fill};--mark:${color}`,
       });
+      if (labeled && mark) {
+        // etichetta con numero e nome del campo, più pulsante per scartare solo questa area
+        const n = marks.indexOf(mark) + 1;
+        box.append(
+          el("span", { class: "pm-tag" }, el("b", {}, String(n)), mark.label ? " " + mark.label : ""),
+          el("button", { type: "button", class: "pm-del", title: t("Remove"), "aria-label": t("Remove"), onclick: (e) => { e.stopPropagation(); marks.splice(marks.indexOf(mark), 1); redrawAll(); } }, "×")
+        );
+      }
+      return box;
     }
     function redraw(pageIndex) {
       const pv = pageViewOf(pageIndex);
       if (!pv?.div) return;
       pv.div.querySelectorAll(".placer-mark").forEach((m) => m.remove());
-      for (const m of marks.filter((m) => m.pageIndex === pageIndex)) pv.div.append(boxFor(pv.div, viewportRect(pv.viewport, m.rect)));
+      for (const m of marks.filter((m) => m.pageIndex === pageIndex)) pv.div.append(boxFor(pv.div, viewportRect(pv.viewport, m.rect), m));
     }
     function redrawAll() {
       document.querySelectorAll(".placer-mark").forEach((m) => m.remove());
@@ -56,7 +65,7 @@ export function pickRects(app, { title = "Drag on the page to choose the area", 
 
     function onDown(e) {
       const pageDiv = e.target.closest?.(".page");
-      if (!pageDiv || e.button !== 0) return;
+      if (!pageDiv || e.button !== 0 || e.target.closest(".pm-del")) return;
       e.preventDefault();
       e.stopPropagation();
       const [x, y] = local(e, pageDiv);

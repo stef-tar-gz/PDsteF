@@ -173,7 +173,7 @@ export async function detectFields(app) {
   if (!found.length) return toast(t("No fill-in lines found. Add fields by hand from the Forms tab."));
   toast(t("{n} fill-in lines found. Review them, then press Apply.", { n: found.length }), "info", 6000);
   app.viewer.currentPageNumber = found[0].pageIndex + 1;
-  const marks = await app.pickRects({ title: "Fields to create: add, remove or press Apply", multi: true, initial: found, color: "#3b6ef5", fill: "rgba(59,110,245,.15)" });
+  const marks = await app.pickRects({ title: "Fields to create: add, remove or press Apply", multi: true, initial: found, color: "#e8590c", fill: "rgba(255,146,43,.28)", labeled: true });
   if (!marks?.length) return;
   await app.applyEdit((doc, PDFLib) => {
     const form = doc.getForm();
