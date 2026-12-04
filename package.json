@@ -1,0 +1,16 @@
+{
+  "name": "pdstef",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free, open-source PDF reader and editor for every operating system",
+  "license": "MIT",
+  "scripts": {
+    "serve": "python scripts/serve.py",
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

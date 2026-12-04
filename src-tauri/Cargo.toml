@@ -1,0 +1,30 @@
+[package]
+name = "pdstef"
+version = "0.1.0"
+description = "PDsteF – free, open-source PDF reader and editor"
+license = "MIT"
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "pdstef_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+
+[target.'cfg(any(target_os = "windows", target_os = "linux", target_os = "macos"))'.dependencies]
+tauri-plugin-single-instance = "2"
+
+# Binario il più piccolo possibile
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

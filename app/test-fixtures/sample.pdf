@@ -1,0 +1,54 @@
+%PDF-1.7
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 213 >>
+stream
+BT /F1 18 Tf 72 760 Td (Pagina uno - PDsteF test) Tj 0 -28 Td (Mario Rossi, email mario.rossi@example.com) Tj 0 -28 Td (Telefono +39 333 1234567) Tj 0 -28 Td (IBAN IT60 X054 2811 1010 0000 0123 456) Tj 0 -28 Td ET
+endstream
+endobj
+3 0 obj
+<< /Length 167 >>
+stream
+BT /F1 18 Tf 72 760 Td (Pagina due) Tj 0 -28 Td (Lorem ipsum dolor sit amet, consectetur adipiscing elit.) Tj 0 -28 Td (Codice fiscale RSSMRA80A01H501U) Tj 0 -28 Td ET
+endstream
+endobj
+4 0 obj
+<< /Length 93 >>
+stream
+BT /F1 18 Tf 72 760 Td (Pagina tre) Tj 0 -28 Td (Fine del documento di prova.) Tj 0 -28 Td ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 8 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 8 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 3 0 R >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 8 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+8 0 obj
+<< /Type /Pages /Kids [5 0 R 6 0 R 7 0 R] /Count 3 >>
+endobj
+9 0 obj
+<< /Type /Catalog /Pages 8 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000343 00000 n 
+0000000561 00000 n 
+0000000704 00000 n 
+0000000830 00000 n 
+0000000956 00000 n 
+0000001082 00000 n 
+0000001151 00000 n 
+trailer
+<< /Size 10 /Root 9 0 R >>
+startxref
+1200
+%%EOF
