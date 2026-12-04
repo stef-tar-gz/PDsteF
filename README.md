@@ -4,6 +4,9 @@
 Windows · macOS · Linux · ChromeOS · Android · iOS/iPadOS · qualsiasi browser moderno.
 I tuoi file non lasciano mai il dispositivo: niente account, niente cloud, niente telemetria.
 
+### ▶ [Provalo subito nel browser](https://stef-tar-gz.github.io/PDsteF/)
+Nessuna installazione: si apre, funziona anche offline e si può installare come app dal browser.
+
 *English summary [below](#english).*
 
 ---
@@ -42,16 +45,19 @@ Peso dell'app: **~300 KB di codice proprio + ~7 MB di librerie** (inclusi font s
 
 ## Avvio rapido
 
-### Usarlo subito nel browser
+### Usarlo subito
+Apri **https://stef-tar-gz.github.io/PDsteF/** — è la versione pubblicata da questo repository, sempre aggiornata all'ultimo commit su `main`.
+Dal browser (Chrome, Edge, Safari) puoi **installarlo come app** (icona "Installa" nella barra degli indirizzi o "Aggiungi a Home"): da quel momento funziona anche senza connessione.
+
+### Avviarlo in locale (sviluppo)
 ```bash
 python scripts/serve.py          # poi apri http://127.0.0.1:8000
 ```
 Qualsiasi server statico va bene, purché serva i file `.mjs` come `text/javascript`.
-Dal browser (Chrome, Edge, Safari) puoi poi **installarlo come app** (icona "Installa" nella barra degli indirizzi o "Aggiungi a Home").
 
-### Pubblicarlo online (gratis)
-Il workflow `.github/workflows/pages.yml` pubblica l'app su **GitHub Pages** a ogni push su `main`
-(Impostazioni del repository → Pages → Source: *GitHub Actions*).
+### Pubblicazione online
+Il workflow `.github/workflows/pages.yml` pubblica l'app su **GitHub Pages** (https://stef-tar-gz.github.io/PDsteF/) a ogni push su `main`.
+Per pubblicarla da un fork: repository pubblico, poi *Settings → Pages → Source: GitHub Actions*.
 
 ### App desktop (Windows, macOS, Linux)
 Requisiti: [Rust](https://rustup.rs) e i [prerequisiti di Tauri](https://tauri.app/start/prerequisites/) per il tuo sistema.
@@ -105,6 +111,8 @@ PDsteF è un progetto indipendente, non affiliato ad Adobe. "Acrobat" è un marc
 
 Features: fast rendering (PDF.js), search, thumbnails, bookmarks, presentation and night modes, read aloud · highlight, text boxes, freehand drawing, shapes, stamps · form filling, reusable drawn/typed signatures or signatures extracted from a photo/scan/camera · add text/images, whiteout, watermarks, headers/footers, page numbers, Bates numbering, metadata, flattening · page organizer (drag & drop), merge, split, extract, rotate, crop · AES-256 password protection, password removal, **true redaction** (also search-based: e-mails, phones, IBANs…), hidden-data removal · OCR (10 languages), compression, document compare (text + visual), export to images/text/HTML, images to PDF. UI in English and Italian.
 
-Run it: `python scripts/serve.py` and open http://127.0.0.1:8000 — or build the desktop app with `cargo tauri build`. Pushing a `v*` tag builds installers for all platforms via GitHub Actions; pushing to `main` deploys the web app to GitHub Pages.
+**Try it now: https://stef-tar-gz.github.io/PDsteF/** — no install needed; it works offline and can be installed as an app from the browser.
+
+Run it locally: `python scripts/serve.py` and open http://127.0.0.1:8000 — or build the desktop app with `cargo tauri build`. Pushing a `v*` tag builds installers for all platforms via GitHub Actions; pushing to `main` deploys the web app to GitHub Pages.
 
 Roadmap: certificate-based digital signatures (PAdES), editing existing text, Office conversions, form designer, batch actions, PDF/A, accessibility checker, comments panel.
