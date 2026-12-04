@@ -1,11 +1,13 @@
 // Service worker: rende PDsteF utilizzabile offline (cache "prima la rete, poi la cache" per l'app,
 // "prima la cache" per le librerie e i dati statici).
-const VERSION = "pdstef-v0.1.1";
+const VERSION = "pdstef-v0.2.0";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "css/app.css", "icons/icon.svg", "icons/icon-192.png",
   "js/app.js", "js/lib.js", "js/ui.js", "js/platform.js", "js/placer.js", "js/zip.js", "js/pdfcrypt.js", "js/i18n/it.js",
   "js/tools/index.js", "js/tools/common.js", "js/tools/pages.js", "js/tools/edit.js", "js/tools/sign.js",
   "js/sigextract.js", "js/tools/security.js", "js/tools/ocr.js", "js/tools/convert.js", "js/tools/compare.js",
+  "js/comments.js", "js/asn1.js", "js/ooxml.js", "js/tools/forms.js", "js/tools/access.js", "js/tools/pdfa.js",
+  "js/tools/batch.js", "js/tools/office.js", "js/tools/textedit.js", "js/tools/pades.js", "vendor/icc/sRGB-v2-micro.icc",
   "vendor/pdfjs/build/pdf.min.mjs", "vendor/pdfjs/build/pdf.worker.min.mjs", "vendor/pdfjs/web/pdf_viewer.mjs",
   "vendor/pdfjs/web/pdf_viewer.css", "vendor/pdf-lib/dist/pdf-lib.esm.min.js",
   "vendor/inter/files/inter-latin-wght-normal.woff2", "vendor/inter/files/inter-latin-ext-wght-normal.woff2",

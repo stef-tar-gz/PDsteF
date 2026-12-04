@@ -1,9 +1,10 @@
 // PDsteF – modulo principale: visualizzatore, stato del documento, barra strumenti.
 import { pdfjsLib, PDFLib, viewerLib, loadPdf, closePdf, renderPageToCanvas, pageText } from "./lib.js";
-import { t, applyI18n, toast, modal, guard, el, progress, alertBox, getLang, setLang, baseName } from "./ui.js";
+import { t, applyI18n, toast, modal, guard, el, progress, alertBox, confirmBox, getLang, setLang, baseName } from "./ui.js";
 import { pickFiles, saveBytes, onLaunchFiles, addRecent, listRecent, clearRecent, filesToEntries, isTauri } from "./platform.js";
 import { pickRects } from "./placer.js";
 import { registerTools } from "./tools/index.js";
+import { initComments } from "./comments.js";
 
 const { EventBus, PDFLinkService, PDFFindController, PDFViewer, ScrollMode, SpreadMode } = viewerLib;
 const { AnnotationEditorType: AET, AnnotationEditorParamsType: AEP } = pdfjsLib;
@@ -107,6 +108,14 @@ async function openDocument(entry) {
   state.redo = [];
   markDirty(false);
   addRecent(entry.name, entry.bytes);
+  state.signWarned = false;
+  if (hasSignatures(entry.bytes)) import("./tools/pades.js").then((m) => m.signatureNotice(app));
+}
+
+/** Il file contiene firme digitali? (controllo veloce sul testo grezzo) */
+function hasSignatures(bytes) {
+  const s = new TextDecoder("latin1").decode(bytes);
+  return s.includes("/ByteRange") && /\/Type\s*\/Sig\b|\/SubFilter/.test(s);
 }
 
 /** Chiude il documento corrente e torna alla schermata iniziale. */
@@ -228,6 +237,12 @@ async function commitEditors() {
  */
 async function applyEdit(fn, { label = "Edit", keepView = true } = {}) {
   const before = await getCurrentBytes();
+  // le modifiche con pdf-lib riscrivono tutto il file: le firme digitali non varrebbero più
+  if (!state.signWarned && hasSignatures(before)) {
+    const ok = await confirmBox(t("Digitally signed document"), t("This change rewrites the file and the digital signatures will no longer be valid. Filling in form fields and adding comments do not invalidate them. Continue anyway?"), t("Continue"));
+    if (!ok) return false;
+    state.signWarned = true;
+  }
   let doc;
   try {
     doc = await PDFLib.PDFDocument.load(before, { updateMetadata: false });
@@ -675,6 +690,7 @@ function setupUI() {
   bind("btnResume", () => showHome(false));
   bind("btnCloseDoc", closeDocument);
   setupAppMenu();
+  initComments(app);
   bind("btnOpenWelcome", openPicker);
   bind("btnSave", () => save(false));
   bind("btnSaveAs", () => save(true));
@@ -775,6 +791,7 @@ function setupUI() {
       const files = [...(e.dataTransfer?.files || [])];
       const pdf = files.find((f) => /\.pdf$/i.test(f.name) || f.type === "application/pdf");
       if (pdf) await openDocument((await filesToEntries([pdf]))[0]);
+      else if (files.some((f) => /\.(docx|xlsx)$/i.test(f.name))) await app.tools.officeToPdf(await filesToEntries([files.find((f) => /\.(docx|xlsx)$/i.test(f.name))]));
       else if (files.some((f) => f.type.startsWith("image/"))) app.tools.imagesToPdf(await filesToEntries(files.filter((f) => f.type.startsWith("image/"))));
     })
   );

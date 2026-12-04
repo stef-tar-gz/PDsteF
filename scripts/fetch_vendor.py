@@ -30,6 +30,12 @@ PACKAGES = {
     ),
 }
 
+# singoli file da GitHub (via jsDelivr): destinazione → URL
+FILES = {
+    # profilo colore sRGB compatto (CC0) per l'OutputIntent dei PDF/A
+    "icc/sRGB-v2-micro.icc": "https://cdn.jsdelivr.net/gh/saucecontrol/Compact-ICC-Profiles@master/profiles/sRGB-v2-micro.icc",
+}
+
 
 def get(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": "pdstef-fetch-vendor"})
@@ -46,6 +52,11 @@ def main() -> None:
             out = VENDOR / dest / path.lstrip("/")
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_bytes(get(f"https://cdn.jsdelivr.net/npm/{name}@{version}{path}"))
+    for dest, url in FILES.items():
+        out = VENDOR / dest
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(get(url))
+        print(f"{dest}: {out.stat().st_size} byte")
     print("OK ->", VENDOR)
 
 

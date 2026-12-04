@@ -31,7 +31,7 @@ if __name__ == "__main__":
     # nomi propri, formati e valori tecnici che restano uguali in ogni lingua
     keep = {"A3", "A4", "A5", "JPEG", "PNG", "WebP", "Courier", "Helvetica", "Helvetica Bold", "Times", "Times Bold",
             "Markdown (.md)", "English", "Italiano", "Italiano + English", "Deutsch", "Español", "Français",
-            "Nederlands", "Polski", "Português", "Română"}
+            "Nederlands", "Polski", "Português", "Română", "150 DPI", "200 DPI", "300 DPI", "EmbeddedFiles", "PDF/A"}
     have |= keep | {x for x in collect() if x.startswith("#") or "px " in x}
     missing = sorted(collect() - have)
     print(f"{len(missing)} stringhe senza traduzione:")
