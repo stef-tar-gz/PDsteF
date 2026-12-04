@@ -27,7 +27,12 @@ jobs:
         run: |
           cp -r app site
           rm -rf site/test-fixtures
+      # Attiva GitHub Pages (sorgente "GitHub Actions") se il repository non l'ha ancora.
+      # Se il token del workflow non ha i permessi per farlo, basta attivarlo una volta a mano:
+      # Settings → Pages → Source: GitHub Actions.
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
