@@ -88,7 +88,10 @@
   color-scheme: dark;
 }
 
-* { box-sizing: border-box; }
+/* border-box per l'interfaccia, ma NON dentro il visualizzatore: pdf.js dimensiona la pagina
+   aspettandosi content-box (bordo di 9px fuori dalla larghezza) e imposta da sé border-box dove serve.
+   Applicarlo anche lì rimpicciolisce il disegno della pagina e sfalsa campi, testo e annotazioni. */
+:where(*:not(.pdfViewer, .pdfViewer *)) { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
   display: flex;
